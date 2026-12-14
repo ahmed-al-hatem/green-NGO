@@ -28,7 +28,7 @@ From `package.json`, lockfile `package-lock.json`:
 3. `npm run build`
 4. `npm run smoke`
 
-GitHub Actions job **`programs-e2e`** (Linux) installs Chromium once, runs `e2e/programs-journey.spec.ts` after `npm run build`, and uploads `playwright-report/` and `test-results/` as artifacts (15-minute job timeout). Locally, use `npm run test:e2e:ci` for the full `e2e/` folder.
+GitHub Actions job **`programs-e2e`** (ubuntu-24.04) installs Chromium once, runs `e2e/programs-journey.spec.ts`, then rebuilds with `VITE_PROGRAMS_SCENARIO` set to `empty`, `error`, and `loading` for the matching specs under `e2e/ci/` (skipped outside CI). Artifacts: `playwright-report/` and `test-results/` (20-minute job timeout). Locally, use `npm run test:e2e:ci` for the journey spec only (`e2e/ci/` is ignored unless `CI` is set).
 
 ## Fixture scenarios (local / QA only)
 

@@ -30,6 +30,11 @@ function delay(ms: number) {
   })
 }
 
+/** Settled only when the scenario changes; used for deterministic loading UI checks. */
+function neverSettles<T>(): Promise<T> {
+  return new Promise<T>(() => undefined)
+}
+
 export function createProgramsApi(
   options: CreateProgramsApiOptions = {},
 ): ProgramsApi {
@@ -38,7 +43,7 @@ export function createProgramsApi(
 
   async function resolveRows(): Promise<Program[]> {
     if (scenario === "loading") {
-      return new Promise(() => {})
+      return neverSettles()
     }
     if (scenario === "error") {
       throw new ProgramsLoadError()
