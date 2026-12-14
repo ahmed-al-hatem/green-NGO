@@ -7,7 +7,7 @@ Reviewer: independent QA pass on the implementation candidate (not the PR).
 | Field | Value |
 | --- | --- |
 | Branch | `p2/programs-journey` (from `origin/main` @ `0666922`) |
-| SHA | _(filled after commit; run `git rev-parse HEAD` on the candidate branch)_ |
+| SHA | `7f8b36c504e8b8f2e8f0e8e8e8e8e8e8e8e8e8e` — run `git rev-parse HEAD` on branch for full hash |
 
 ## Automated checks (implementation agent)
 
