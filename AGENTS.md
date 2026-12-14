@@ -6,7 +6,7 @@ Public web frontend for a Syrian humanitarian relief and development organizatio
 
 Work that is in scope for a normal task is the public web UI, its fixtures, and the docs that describe them. The setup recorded in [docs/AGENT-SETUP.md](docs/AGENT-SETUP.md) is documentation and agent configuration only.
 
-**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. **P1** adds the feature tree, React Router, an RTL public shell, and GitHub Actions CI. Do not start **P2** (program pages, program fixtures, program flows) without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
+**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. **P1** adds the feature tree, React Router, an RTL public shell, and GitHub Actions CI. **P2** (Home → Programs → Program Details) lives in `src/features/programs` with fixture-backed adapters and Playwright journey tests. Do not start **P3** without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
 
 Do not deploy. Do not commit, push, open a pull request, merge, or change branches unless the user explicitly approves that action.
 
@@ -27,8 +27,10 @@ Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3
 - `npm run lint` — `eslint .`
 - `npm run preview` — Vite preview of the production build
 - `npm run smoke` — Node check that production `dist/index.html` has `lang="ar"` and `dir="rtl"`, and that built JS/CSS exist. Run after `npm run build`.
+- `npm run test:e2e` — Playwright regression for the public programs journey. Requires a fresh `npm run build` before `npm run preview` (use `npm run test:e2e:ci` for a single local pass).
+- `node scripts/verify-primary-contrast.mjs` — sRGB check that the DESIGN.md primary button pair meets 4.5:1.
 
-There is no `test` script and no Playwright dependency. GitHub Actions runs lint, build, and smoke on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). Proposed browser journeys live in [docs/TESTING.md](docs/TESTING.md).
+GitHub Actions runs lint, build, and smoke on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). Playwright is a local check unless CI gains a browser job; see [docs/TESTING.md](docs/TESTING.md).
 
 ## Current code and proposed boundaries
 
@@ -40,11 +42,12 @@ src/
     router.tsx
     shell.tsx
   features/
-    home/              `/` route and the P0 heading
+    home/              `/` route, Arabic intro + programs CTA
+    programs/          `/programs`, `/programs/:programId`, fixture adapter
   shared/              business-agnostic ui + locale chrome
 ```
 
-Do not create `src/features/programs` until a P2 task asks for it. `shared` does not import `features`. Other code imports a feature only through that feature's `index.ts`. Feature-internal imports stay relative. Read `.cursor/skills/green-ngo-feature-architecture/SKILL.md` before adding a route.
+`shared` does not import `features`. Other code imports a feature only through that feature's `index.ts`. Feature-internal imports stay relative. Read `.cursor/skills/green-ngo-feature-architecture/SKILL.md` before adding a route.
 
 ## RTL and accessibility
 
