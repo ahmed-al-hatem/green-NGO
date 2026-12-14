@@ -6,7 +6,7 @@ Public web frontend for a Syrian humanitarian relief and development organizatio
 
 Work that is in scope for a normal task is the public web UI, its fixtures, and the docs that describe them. The setup recorded in [docs/AGENT-SETUP.md](docs/AGENT-SETUP.md) is documentation and agent configuration only.
 
-**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. **P1** adds the feature tree, React Router, an RTL public shell, and GitHub Actions CI. **P2** (Home → Programs → Program Details) lives in `src/features/programs` with fixture-backed adapters and Playwright journey tests. Do not start **P3** without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
+**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. **P1** adds the feature tree, React Router, an RTL public shell, and GitHub Actions CI. **P2** (Home → Programs → Program Details) lives in `src/features/programs` with fixture-backed adapters and Playwright journey tests. **P3A** adds the public `/projects` listing in `src/features/projects`. Do not start the next P3 slice without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
 
 Do not deploy. Do not commit, push, open a pull request, merge, or change branches unless the user explicitly approves that action.
 
@@ -27,10 +27,10 @@ Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3
 - `npm run lint` — `eslint .`
 - `npm run preview` — Vite preview of the production build
 - `npm run smoke` — Node check that production `dist/index.html` has `lang="ar"` and `dir="rtl"`, and that built JS/CSS exist. Run after `npm run build`.
-- `npm run test:e2e` — Playwright regression for the public programs journey. Requires a fresh `npm run build` before `npm run preview` (use `npm run test:e2e:ci` for a single local pass).
+- `npm run test:e2e` — Playwright regression for the public programs journey and the projects listing. Requires a fresh `npm run build` before `npm run preview` (use `npm run test:e2e:ci` for a single local pass). GitHub Actions also runs the Linux fixture specs under `e2e/ci/`.
 - `node scripts/verify-primary-contrast.mjs` — sRGB check that the DESIGN.md primary button pair meets 4.5:1.
 
-GitHub Actions runs lint, build, smoke, and the Linux `programs-e2e` job on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). See [docs/TESTING.md](docs/TESTING.md).
+GitHub Actions runs lint, build, smoke, and the Linux `programs-e2e` job (programs journey, projects listing, and fixture specs) on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). See [docs/TESTING.md](docs/TESTING.md).
 
 ## Current code and proposed boundaries
 
@@ -44,6 +44,7 @@ src/
   features/
     home/              `/` route, Arabic intro + programs CTA
     programs/          `/programs`, `/programs/:programId`, fixture adapter
+    projects/          `/projects` listing, fixture adapter, no detail route
   shared/              business-agnostic ui + locale chrome
 ```
 
@@ -55,7 +56,7 @@ The public UI is Arabic-first. `index.html` sets `lang="ar"` and `dir="rtl"`. Us
 
 ## Data
 
-Fixtures are synthetic. They must not contain real beneficiary identities, donor details, credentials, or fabricated impact claims. UI components do not import fixtures. A feature reads data through an adapter that can later call a real service. See [docs/MOCK-DATA.md](docs/MOCK-DATA.md). This shell has no fixtures yet.
+Fixtures are synthetic. They must not contain real beneficiary identities, donor details, credentials, or fabricated impact claims. UI components do not import fixtures. A feature reads data through an adapter that can later call a real service. See [docs/MOCK-DATA.md](docs/MOCK-DATA.md). Programs and projects each keep their own fixture behind their own adapter.
 
 ## Changes and review
 

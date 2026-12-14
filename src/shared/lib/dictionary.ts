@@ -10,6 +10,7 @@ export const dictionaries = {
     orgName: "The organization",
     navHome: "Home",
     navPrograms: "Programs",
+    navProjects: "Projects",
     homeTitle: "The organization",
     homeLead:
       "We work in relief and development. Choose a program to read where it runs and how long it lasts.",
@@ -24,6 +25,7 @@ export const dictionaries = {
     orgName: "المنظمة",
     navHome: "الرئيسية",
     navPrograms: "البرامج",
+    navProjects: "المشاريع",
     homeTitle: "المنظمة",
     homeLead:
       "نعمل في الإغاثة والتنمية. اختر برنامجاً لقراءة مكانه ومدته.",

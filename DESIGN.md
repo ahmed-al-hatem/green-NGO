@@ -149,6 +149,12 @@ One column. Order, from the start:
 
 Do not show budget, beneficiary counts, or a success story on this page.
 
+### Projects (P3A)
+
+A listing at `/projects`, separate from the journey above. Title "المشاريع". Two lines under it: a program is a continuing area of work, and a project is a bounded initiative; then "المشاريع الظاهرة هنا أمثلة. ليست مبادرات معتمدة، ولا تتضمن أثراً أو تمويلاً."
+
+Each record is an article, not a link. It shows the word "مثال", the initiative name, a short summary, the place, and the dates. There is no detail route and no placeholder control. Empty and error states use the same voice as the programs list: "لا توجد مشاريع للعرض." with a link to `/programs`, and "تعذّر تحميل المشاريع." with "إعادة المحاولة". Reuse this brief's type, color, spacing, and logical alignment. Do not add a stat row.
+
 ## Component states
 
 Every list and detail view has these states. Words are Arabic, in the same voice as the rest of the page.

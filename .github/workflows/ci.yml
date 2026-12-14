@@ -56,6 +56,11 @@ jobs:
           npx playwright test e2e/programs-journey.spec.ts
           pkill -f "vite.*preview.*4173" || true
 
+      - name: Run projects listing e2e
+        run: |
+          npx playwright test e2e/projects-listing.spec.ts
+          pkill -f "vite.*preview.*4173" || true
+
       - name: Fixture scenario — empty
         env:
           VITE_PROGRAMS_SCENARIO: empty
@@ -78,6 +83,22 @@ jobs:
         run: |
           npm run build
           npx playwright test e2e/ci/programs-loading.spec.ts
+          pkill -f "vite.*preview.*4173" || true
+
+      - name: Projects fixture — empty
+        env:
+          VITE_PROJECTS_SCENARIO: empty
+        run: |
+          npm run build
+          npx playwright test e2e/ci/projects-empty.spec.ts
+          pkill -f "vite.*preview.*4173" || true
+
+      - name: Projects fixture — error
+        env:
+          VITE_PROJECTS_SCENARIO: error
+        run: |
+          npm run build
+          npx playwright test e2e/ci/projects-error.spec.ts
           pkill -f "vite.*preview.*4173" || true
 
       - name: Upload Playwright HTML report

@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { NavLink, Outlet } from "react-router"
+import { NavLink, Outlet, useLocation } from "react-router"
 
 import { getDictionary } from "@/shared/lib/dictionary"
 import { cn } from "@/shared/lib/utils"
@@ -8,10 +8,13 @@ import { publicNavItems } from "./public-nav"
 
 export function AppShell() {
   const dict = getDictionary("ar")
+  const { pathname } = useLocation()
 
   useEffect(() => {
-    document.title = dict.documentTitle
-  }, [dict.documentTitle])
+    if (pathname === "/") {
+      document.title = dict.documentTitle
+    }
+  }, [dict.documentTitle, pathname])
 
   return (
     <div className="flex min-h-screen min-w-0 flex-col bg-background text-foreground">
@@ -28,7 +31,7 @@ export function AppShell() {
       </a>
 
       <header className="border-b border-border">
-        <div className="mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-4 px-4 py-3 md:px-8">
+        <div className="mx-auto flex w-full max-w-6xl min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 md:px-8">
           <NavLink
             to="/"
             end
@@ -36,7 +39,7 @@ export function AppShell() {
           >
             {dict.orgName}
           </NavLink>
-          <nav aria-label={dict.mainNavLabel}>
+          <nav aria-label={dict.mainNavLabel} className="min-w-0 max-w-full">
             <ul className="flex flex-wrap items-center gap-1">
               {publicNavItems.map((item) => (
                 <li key={item.to}>
