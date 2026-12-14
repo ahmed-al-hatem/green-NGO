@@ -7,6 +7,12 @@ interface ImportMetaEnv {
     | "empty"
     | "error"
     | "slow"
+  readonly VITE_PROJECTS_SCENARIO?:
+    | "ready"
+    | "loading"
+    | "empty"
+    | "error"
+    | "slow"
 }
 
 interface ImportMeta {

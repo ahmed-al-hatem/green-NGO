@@ -2,7 +2,7 @@
 
 This file separates what is in the repository today from work that is still proposed.
 
-`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is implemented in this branch.
+`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is on `main`. **P3A** (public projects listing) is implemented in this branch. Do not start the next P3 slice from this file.
 
 ## Current structure
 
@@ -13,9 +13,9 @@ index.html                       lang="ar" dir="rtl", title from dictionary, scr
 src/main.tsx                     DirectionProvider dir="rtl" → QueryProvider → RouterProvider
 src/index.css                    Tailwind layers, OKLCH tokens (primary tuned for button contrast), reduced-motion
 src/app/
-  router.tsx                     spreads homeRoutes + programsRoutes
+  router.tsx                     spreads homeRoutes + programsRoutes + projectsRoutes
   shell.tsx                      skip link, header, nav, main, footer
-  public-nav.ts                  الرئيسية + البرامج
+  public-nav.ts                  الرئيسية + البرامج + المشاريع
   query-provider.tsx             TanStack Query, 60s staleTime
 src/features/home/
   routes.tsx                     `/` (index under the shell)
@@ -27,6 +27,13 @@ src/features/programs/
   api/                           createProgramsApi, programsApi singleton, hooks
   ui/                            list, detail, cards, filter, states
   routes.tsx                     /programs, /programs/:programId
+  index.ts                       exports routes only
+src/features/projects/
+  model/                         Project type, load error, listing copy
+  fixtures/                      synthetic projects (adapter-only import)
+  api/                           createProjectsApi, projectsApi singleton, list hook
+  ui/                            listing, cards, empty / error / loading states
+  routes.tsx                     /projects only (no detail route)
   index.ts                       exports routes only
 src/shared/
   ui/button.tsx                  Button only; variants in button-variants.ts
@@ -53,6 +60,7 @@ The reference portal opens program details in a modal on `/programs`. This repo 
 | Public chrome | `src/app/shell.tsx` and `src/app/public-nav.ts` |
 | Home intro + CTA | `src/features/home` |
 | Program types, fixtures, list/detail UI | `src/features/programs` |
+| Project types, fixtures, listing UI | `src/features/projects` |
 | Buttons, focus ring, `cn()`, shell dictionary | `src/shared` |
 
 `shared` does not import `features`. A feature imports another feature only through that feature's `index.ts`. Fixture modules are not exported from `index.ts`. UI files do not import `fixtures/`.
@@ -65,9 +73,17 @@ programs UI  →  useProgramsList / useProgramDetails  →  programsApi
                                                               └─ createProgramsApi (fixture adapter)
 ```
 
-The default adapter reads deterministic rows from `fixtures/programs.ts`. Optional `VITE_PROGRAMS_SCENARIO` (`ready` | `empty` | `error` | `loading` | `slow`) selects loading, empty, error, or slow scenarios for manual and QA runs only. Production builds keep the default `ready` scenario.
+The default programs adapter reads deterministic rows from `fixtures/programs.ts`. Optional `VITE_PROGRAMS_SCENARIO` (`ready` | `empty` | `error` | `loading` | `slow`) selects loading, empty, error, or slow scenarios for manual and QA runs only. Production builds keep the default `ready` scenario.
 
-There is no HTTP client yet. Switching to a service adapter means implementing the same `ProgramsApi` signatures beside the fixture adapter.
+Projects use the same adapter shape, with their own fixture and `VITE_PROJECTS_SCENARIO`. The projects UI calls `useProjectsList` only. There is no project detail method.
+
+```
+projects UI  →  useProjectsList  →  projectsApi
+                                        │
+                                        └─ createProjectsApi (fixture adapter)
+```
+
+There is no HTTP client yet. Switching either feature to a service adapter means implementing the same API signatures beside that feature's fixture adapter.
 
 ## Public routes
 
@@ -76,13 +92,16 @@ There is no HTTP client yet. Switching to a service adapter means implementing t
 | `/` | Home with programs CTA | Current |
 | `/programs` | Program list + filter | Current (P2) |
 | `/programs/:programId` | Program details or unknown-id state | Current (P2) |
+| `/projects` | Project listing (sample initiatives) | Current (P3A) |
 
 ## Migration
 
 1. **P0 stabilization (done on `main`).**
 2. **P1 app shell (done on `main`).**
-3. **P2 programs journey (this branch).** Fixture adapter, deep-linkable details, Playwright regression, QA screenshots under `docs/qa/p2-programs/`.
-4. **Proposed: service adapter.** HTTP implementation when a contract exists.
+3. **P2 programs journey (on `main`).** Fixture adapter, deep-linkable details, Playwright regression, QA screenshots under `docs/qa/p2-programs/`.
+4. **P3A projects listing (this branch).** `/projects` only. No detail route. QA screenshots under `docs/qa/p3a-projects/`. URL proposal: [adr/0004-projects-listing-url.md](adr/0004-projects-listing-url.md).
+5. **Proposed: service adapter.** HTTP implementation when a contract exists.
+6. **Not started:** the next P3 slice. Do not add project details, success stories, or transparency pages from this branch.
 
 ## Unresolved decisions
 
