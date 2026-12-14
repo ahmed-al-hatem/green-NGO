@@ -1,39 +1,50 @@
 # Green NGO
 
-Public web frontend for a Syrian humanitarian relief and development organization. This repository is the rebuild workspace. The current app is a Vite shell, not a finished site.
+Public web frontend for a Syrian humanitarian relief and development organization. This repository is the rebuild workspace. The current app is an Arabic-first public shell with a Home route, not a finished site.
 
 ## Scope
 
 Work that is in scope for a normal task is the public web UI, its fixtures, and the docs that describe them. The setup recorded in [docs/AGENT-SETUP.md](docs/AGENT-SETUP.md) is documentation and agent configuration only.
 
-**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. Do not start P1 redesign or new product routes without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
+**P0 stabilization** (build, lint, favicon, RTL codegen) is merged on `main`. **P1** adds the feature tree, React Router, an RTL public shell, and GitHub Actions CI. Do not start **P2** (program pages, program fixtures, program flows) without explicit user approval. `GREEN-NGO-REBUILD-PLAN-EN.md` was not in this workspace when these docs were written; do not invent its phases or approval gates.
 
 Do not deploy. Do not commit, push, open a pull request, merge, or change branches unless the user explicitly approves that action.
 
 ## Where to start
 
 - [DESIGN.md](DESIGN.md) governs visual choices. Its tokens, layouts, and illustrations are Proposed until the user approves them.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) separates today's tree from the proposed feature layout.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) separates today's tree from work that is still proposed (programs, adapters, dark theme).
 - [docs/TESTING.md](docs/TESTING.md), [docs/MOCK-DATA.md](docs/MOCK-DATA.md), and [docs/AGENT-SETUP.md](docs/AGENT-SETUP.md).
 - [rules.md](rules.md) keeps shadcn composition notes. This file wins if they disagree.
-- [docs/adr/0000-template.md](docs/adr/0000-template.md) for a decision that is hard to reverse. Status stays Proposed until the user accepts it.
+- [docs/adr/0000-template.md](docs/adr/0000-template.md) for a decision that is hard to reverse. Status stays Proposed until the user accepts it. Router and CI drafts: [docs/adr/0001-public-router-and-home-url.md](docs/adr/0001-public-router-and-home-url.md), [docs/adr/0002-github-actions-ci.md](docs/adr/0002-github-actions-ci.md).
 
 ## Commands
 
-Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3). Node **22.x** is pinned in `.nvmrc`. These scripts exist on `main`:
+Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3). Node **22.x** is pinned in `.nvmrc`. These scripts exist:
 
 - `npm run dev` — Vite dev server
 - `npm run build` — `tsc -b && vite build`
 - `npm run lint` — `eslint .`
 - `npm run preview` — Vite preview of the production build
+- `npm run smoke` — Node check that production `dist/index.html` has `lang="ar"` and `dir="rtl"`, and that built JS/CSS exist. Run after `npm run build`.
 
-There is no `test` script, no Playwright dependency, and no `.github/workflows` CI. Proposed checks live in [docs/TESTING.md](docs/TESTING.md) and stay proposed until a task adds them.
+There is no `test` script and no Playwright dependency. GitHub Actions runs lint, build, and smoke on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). Proposed browser journeys live in [docs/TESTING.md](docs/TESTING.md).
 
 ## Current code and proposed boundaries
 
-Today, `index.html` loads `src/main.tsx`. That file mounts `DirectionProvider` with `dir="rtl"`, then `QueryProvider`, then `App`. `App` renders the localized title from `src/lib/dictionary.ts`. The `@` alias maps to `src` (`vite.config.ts`, `tsconfig.app.json`). UI primitives live in `src/components/ui/`.
+`index.html` sets `lang="ar"` and `dir="rtl"` and loads `src/main.tsx`. That file mounts `DirectionProvider` with `dir="rtl"`, `QueryProvider`, and `RouterProvider`. `src/app/router.tsx` composes routes only (one import and one spread per feature). The Home feature owns `/`. The public shell (skip link, header, nav, main, footer) lives in `src/app/shell.tsx`. Shared primitives live in `src/shared/` (`ui/button`, `lib/utils`, `lib/dictionary`). The `@` alias maps to `src` (`vite.config.ts`, `tsconfig.app.json`).
 
-Proposed, and not implemented: `src/app` composes routes, each `src/features/<feature>` owns its route, domain logic, UI, and fixtures, and `src/shared` stays free of organization-specific rules. Read `.cursor/skills/green-ngo-feature-architecture/SKILL.md` before adding a route or moving a module. Do not move code until a task asks for it.
+```
+src/
+  app/                 providers, route composition, public shell
+    router.tsx
+    shell.tsx
+  features/
+    home/              `/` route and the P0 heading
+  shared/              business-agnostic ui + locale chrome
+```
+
+Do not create `src/features/programs` until a P2 task asks for it. `shared` does not import `features`. Other code imports a feature only through that feature's `index.ts`. Feature-internal imports stay relative. Read `.cursor/skills/green-ngo-feature-architecture/SKILL.md` before adding a route.
 
 ## RTL and accessibility
 
@@ -41,13 +52,13 @@ The public UI is Arabic-first. `index.html` sets `lang="ar"` and `dir="rtl"`. Us
 
 ## Data
 
-Fixtures are synthetic. They must not contain real beneficiary identities, donor details, credentials, or fabricated impact claims. UI components do not import fixtures. A feature reads data through an adapter that can later call a real service. See [docs/MOCK-DATA.md](docs/MOCK-DATA.md).
+Fixtures are synthetic. They must not contain real beneficiary identities, donor details, credentials, or fabricated impact claims. UI components do not import fixtures. A feature reads data through an adapter that can later call a real service. See [docs/MOCK-DATA.md](docs/MOCK-DATA.md). This shell has no fixtures yet.
 
 ## Changes and review
 
 Prefer a small change with a test that exercises the user journey it affects. Write the test the journey needs, and run it before saying it passed. A command listed above is available. A result is verified only after that command has been run in the task that claims it.
 
-On `main` after P0, `tailwind.config.js` maps semantic colors used by `src/index.css`, and `buttonVariants` lives in `src/components/ui/button-variants.ts` so `button.tsx` exports only `Button`. Re-run `npm run lint` and `npm run build` in the task that claims they passed.
+`tailwind.config.js` maps semantic colors used by `src/index.css`. `buttonVariants` lives in `src/shared/ui/button-variants.ts` so `button.tsx` exports only `Button`. Re-run `npm run lint` and `npm run build` in the task that claims they passed. If the task changes `dist/index.html` RTL attributes or the production assets, also run `npm run smoke`.
 
 ## Skills
 

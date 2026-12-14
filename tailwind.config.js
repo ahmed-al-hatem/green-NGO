@@ -65,6 +65,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Noto Sans Arabic Variable"', "sans-serif"],
+        latin: ['"Geist Variable"', "sans-serif"],
       },
     },
   },
