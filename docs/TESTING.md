@@ -1,6 +1,6 @@
 # Testing
 
-Commands that exist today are separate from checks that are only proposed. Nothing in this file was executed while the docs were written. Do not mark a check passed unless the task that claims it actually ran the command.
+Commands that exist today are separate from checks that are only proposed. Do not mark a check passed unless the task that claims it actually ran the command.
 
 Human procedure for a future QA pass. Agents follow `.cursor/skills/webapp-testing/SKILL.md`, and this file wins if the two disagree.
 
@@ -10,38 +10,41 @@ From `package.json`, lockfile `package-lock.json`:
 
 | Command | What it runs | Status |
 | --- | --- | --- |
-| `npm run dev` | `vite` | Present. Not run for this document |
-| `npm run build` | `tsc -b && vite build` | Present. Not run for this document |
-| `npm run lint` | `eslint .` | Present. Not run for this document |
-| `npm run preview` | `vite preview` | Present. Not run for this document |
+| `npm run dev` | `vite` | Present |
+| `npm run build` | `tsc -b && vite build` | Present |
+| `npm run lint` | `eslint .` | Present |
+| `npm run preview` | `vite preview` | Present |
+| `npm run smoke` | `node scripts/smoke-shell.mjs` | Present. Asserts production `dist/index.html` contains `lang="ar"` and `dir="rtl"`, and that built JS/CSS exist. Run after `npm run build` |
 
-There is no `test` script, no Vitest, no Playwright, and no `.github` workflow.
+There is no `test` script, no Vitest, no Playwright, and no Prettier/format script.
 
-## Proposed CI gates
+## CI
 
-Not in the repository. A later task can add them. [skillloop-frontend](https://github.com/ahmed-al-hatem/skillloop-frontend) `.github/workflows/ci.yml` is a shape to learn from: lint, typecheck, format check, build, test, on pull requests. Do not copy that workflow until this repo has the matching scripts. A badge for a check that does not exist does not belong in the README.
-
-Proposed order once the scripts exist:
+`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main`. It uses `actions/setup-node` with `node-version-file: .nvmrc` (Node `22.24.0`) and npm cache, then:
 
 1. `npm ci`
 2. `npm run lint`
 3. `npm run build`
-4. Unit and integration tests for the feature under change
-5. One browser journey for Home → Programs → Program Details, after Playwright is an explicit dependency
+4. `npm run smoke`
+
+[skillloop-frontend](https://github.com/ahmed-al-hatem/skillloop-frontend) `.github/workflows/ci.yml` is a shape reference: lint, typecheck, format check, build, test. This repo does not copy format or test steps because those scripts do not exist. `npm run build` already typechecks (`tsc -b`). See [adr/0002-github-actions-ci.md](adr/0002-github-actions-ci.md) (Proposed).
+
+Do not add a README badge for this workflow until a pull request has run it.
 
 ## What to test where
 
-Map from [docs/ARCHITECTURE.md](ARCHITECTURE.md). The journeys are proposed. The app does not have these routes yet.
+Map from [docs/ARCHITECTURE.md](ARCHITECTURE.md). The programs journey is still proposed. The implemented public route is `/` only.
 
 | Layer | Holds | Example for the first journey |
 | --- | --- | --- |
-| Unit | Pure rules in `features/<feature>/model` | A program id is stable. An empty filter result is empty, not an error |
-| Integration | Adapter plus hook, with the fixture adapter | Loading, empty, error, and a list of known ids |
-| Browser | The composed route, in Arabic, RTL | Home link "تعرّف على البرامج" opens the list. A program name opens details. "العودة إلى البرامج" returns |
+| Unit | Pure rules in `features/<feature>/model` | A program id is stable. An empty filter result is empty, not an error. No programs model yet |
+| Integration | Adapter plus hook, with the fixture adapter | Loading, empty, error, and a list of known ids. No adapter yet |
+| Node smoke | Production `dist/` | `lang="ar"`, `dir="rtl"`, JS and CSS assets |
+| Browser | The composed route, in Arabic, RTL | Home heading is present. Programs link "تعرّف على البرامج" is **absent** until P2 |
 
 UI components do not import fixtures. The browser test reaches data the way a visitor does.
 
-Write a test in the same change as the behavior. A heading-only shell does not need a Playwright suite yet. When the programs route exists, add the browser journey then.
+Write a test in the same change as the behavior. A heading-only shell does not need a Playwright suite. When the programs route exists, add the browser journey then.
 
 ## Browser checks
 
@@ -54,20 +57,20 @@ Clean local start, once a task is allowed to run the app:
 1. Install from the lockfile with `npm ci` in a clean tree.
 2. `npm run build`, then `npm run preview`, and note the URL Vite prints.
 3. Open `/` with `lang="ar"` and `dir="rtl"`.
-4. Walk Home → Programs → Program Details → back, using the accessible names in [DESIGN.md](../DESIGN.md).
+4. Confirm the skip link is first in tab order, nav includes الرئيسية, and the Home `h1` is the P0 title. Walk Home → Programs → Program Details → back only after those routes exist.
 5. Fail the run if the page emits a console error or a failed document request. Log warnings separately. A warning is not an automatic failure until a task says it is.
 
-Until those routes exist, the only browser smoke available is the current heading. Say that the programs journey could not be walked.
+Until programs routes exist, the only browser smoke available is the P1 shell on `/`. Say that the programs journey could not be walked.
 
 Screenshots: one full-page capture per step, at 360px, 390px, and 1280px wide. Name the files with the route and width. Screenshots support the report. They do not replace the assertions.
 
-Keyboard: from the top of the page, Tab through every control. Focus is visible. Order follows the RTL visual order. Enter activates "تعرّف على البرامج" and a program card. Escape closes a dialog if one exists. The programs journey has no modal in the proposed design.
+Keyboard: from the top of the page, Tab through every control. Focus is visible. Order follows the RTL visual order. The skip link is first; it uses `bg-foreground text-background` because P0 `primary` / `primary-foreground` was measured below 4.5:1. Enter activates nav links. Escape is unused until a dialog exists.
 
-Screen reader smoke, manual, on one desktop pass: the page language is Arabic, the `h1` is the page title, the primary action's name matches its visible label, and the error state announces "تعذّر تحميل البرامج." plus "إعادة المحاولة". Record the tool used (for example VoiceOver or NVDA). This is a smoke test, not an audit.
+Screen reader smoke, manual, on one desktop pass: the page language is Arabic, the `h1` is the page title, nav name matches its visible label. Record the tool used (for example VoiceOver or NVDA). This is a smoke test, not an audit.
 
 Viewports required for RTL review: 360px, 390px, and 1280px. No horizontal scroll. Details are in `.cursor/skills/green-ngo-rtl-a11y/references/checklist.md`.
 
-Browser coverage today: none recorded. Proposed first automation target is Chromium via Playwright. Firefox and WebKit stay proposed until they are in the config and a run names them.
+Browser coverage today: none recorded in CI. Proposed first automation target is Chromium via Playwright. Firefox and WebKit stay proposed until they are in the config and a run names them.
 
 ## Performance baseline
 
@@ -79,7 +82,7 @@ Use the same conditions for every compared run:
 - One machine, one browser, one viewport (1280×720) for the desktop lab pass, plus a separate mobile lab pass at 390×844 with CPU and network throttling stated in the report.
 - Cold load: new context, cache disabled. Repeat three times. Record the median. Keep the three raw numbers.
 - Warm load: one extra navigation in the same context, labeled warm, not mixed into the cold median.
-- Routes: `/`, `/programs`, and one program details URL, once they exist. Until then, record only `/` and say the other routes are absent.
+- Routes: `/` is available. Record `/programs` and a program details URL only once they exist.
 
 Record, do not judge against a made-up budget until a budget is approved:
 
@@ -92,6 +95,6 @@ Record, do not judge against a made-up budget until a budget is approved:
 
 A before/after note names the git revision, the command, the viewport, the throttling, and the median. A missing "after" means the comparison is not done. Lighthouse's performance score is optional and, if captured, is quoted as that tool's lab score for that run, not as the site's quality.
 
-## P0 baseline on `main`
+## P0 / P1 baseline
 
-After the P0 merge, `npm run lint` and `npm run build` are expected to pass on a clean `npm ci` tree (Node 22 per `.nvmrc`). This document was written before those commands were re-run in every environment; mark a check **passed** only when the claiming task ran it.
+After P0, `npm run lint` and `npm run build` are expected to pass on a clean `npm ci` tree (Node `22.24.0` per `.nvmrc`). After P1, `npm run smoke` is expected to pass on a fresh `dist/` from that build. Mark a check **passed** only when the claiming task ran it.

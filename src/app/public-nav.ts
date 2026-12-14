@@ -1,0 +1,15 @@
+import type { Dictionary } from "@/shared/lib/dictionary"
+
+export type PublicNavItem = {
+  to: string
+  labelKey: keyof Dictionary
+  end?: boolean
+}
+
+export const publicNavItems: PublicNavItem[] = [
+  {
+    to: "/",
+    labelKey: "navHome",
+    end: true,
+  },
+]

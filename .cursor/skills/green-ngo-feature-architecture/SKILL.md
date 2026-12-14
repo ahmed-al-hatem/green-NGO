@@ -7,7 +7,7 @@ description: "Place a new route, feature module, or data contract in the propose
 
 Read [docs/ARCHITECTURE.md](../../../docs/ARCHITECTURE.md) before changing structure. This skill applies that document. It does not authorize a migration during a task that only asked for a small fix.
 
-Today the code lives in `src/App.tsx`, `src/main.tsx`, `src/components/ui/`, `src/lib/`, and `src/providers/`. The `app / features / shared` tree is proposed and does not exist yet. Depend on the entry points a feature documents once it has them. Until then, do not invent a second pattern beside the proposal.
+The `app / features / shared` tree is current. `src/app/router.tsx` composes routes. Home lives in `src/features/home`. Shared primitives live in `src/shared/`. Do not add `src/features/programs` unless the task is P2. Depend on the entry points a feature documents. Do not invent a second pattern beside this layout.
 
 ## Inputs
 

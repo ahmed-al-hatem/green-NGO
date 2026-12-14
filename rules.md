@@ -22,4 +22,4 @@
 - The `index.html` tag must have `dir="rtl"` and `lang="ar"`.
 - The app must be wrapped with `<DirectionProvider direction="rtl">`.
 - Typography is powered by Google Fonts: `Noto Sans Arabic Variable` using `@fontsource-variable/noto-sans-arabic`.
-- All text strings must be externalized to an i18n dictionary file, mapping English keys to Arabic values (e.g., `src/lib/dictionary.ts`).
+- All text strings must be externalized to an i18n dictionary file, mapping English keys to Arabic values (e.g., `src/shared/lib/dictionary.ts`).

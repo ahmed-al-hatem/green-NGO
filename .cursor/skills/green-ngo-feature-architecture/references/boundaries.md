@@ -1,6 +1,6 @@
 # Boundaries
 
-Proposed owners. The directories are not created until a task asks for the feature.
+Owners. Home, app shell, and shared exist. Create `src/features/programs` only when a P2 task asks for it.
 
 | Question | Owner | Entry other code may use |
 | --- | --- | --- |
@@ -11,16 +11,17 @@ Proposed owners. The directories are not created until a task asks for the featu
 | How does the screen ask for data? | `src/features/programs/api/` | Hooks exported from `index.ts` if needed. The adapter function is the seam |
 | Is this a button, a focus style, or `cn()`? | `src/shared/` | `@/shared/...` once the move happens. Until then, today's `@/components/ui` and `@/lib/utils` |
 
-Current files, and where a future move would send them. Do not move them in a documentation task.
+Current files after P1:
 
-| Current file | Proposed home |
+| File | Home |
 | --- | --- |
-| `src/main.tsx` providers | `src/app` |
-| `src/App.tsx` | A Home route under the first feature that owns the public pages, or `src/app` if it stays a shell |
-| `src/components/ui/button.tsx` | `src/shared/ui/button.tsx` |
-| `src/lib/utils.ts` | `src/shared/lib/utils.ts` |
-| `src/lib/dictionary.ts` | A locale module. Feature strings live with the feature. Shared strings are only chrome that every feature uses |
-| `src/providers/query-provider.tsx` | `src/app` |
+| Providers | `src/main.tsx` mounts DirectionProvider, QueryProvider, RouterProvider |
+| Query client | `src/app/query-provider.tsx` |
+| Public shell | `src/app/shell.tsx` |
+| Home heading | `src/features/home/ui/home-page.tsx` |
+| `src/shared/ui/button.tsx` | Shared Button |
+| `src/shared/lib/utils.ts` | `cn()` |
+| `src/shared/lib/dictionary.ts` | Chrome and the P0 Home title. No program rules |
 
 ## What does not belong in shared
 

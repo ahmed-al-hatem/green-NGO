@@ -21,7 +21,7 @@ When these screens exist, walk them in order:
 2. Programs. A program name is a link.
 3. Program details. "العودة إلى البرامج" returns to the list.
 
-Until the router exists, the only screen is the heading in `src/App.tsx`. Report the journey as not available. Do not invent routes to satisfy the checklist.
+The router exists. `/` is Home (P1 shell). Programs and details are not routes yet. Report that journey as not available. Do not invent `/programs` to satisfy the checklist.
 
 ## Console
 
