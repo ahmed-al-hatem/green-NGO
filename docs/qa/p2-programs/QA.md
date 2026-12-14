@@ -18,7 +18,8 @@ Reviewer: independent QA pass on the implementation candidate (not the PR).
 | `npm run build` | Passed | |
 | `npm run smoke` | Passed | `lang=ar`, `dir=rtl` on `dist/index.html` |
 | `node scripts/verify-primary-contrast.mjs` | Passed | 5.99:1 on DESIGN.md primary pair |
-| `npm run test:e2e:ci` | **Not passed** | Chromium Headless Shell 1187 download did not finish extracting on this Windows host (`headless_shell.exe` missing). Spec is present at `e2e/programs-journey.spec.ts`; run `npx playwright install chromium-headless-shell` then `npm run test:e2e:ci` on a clean machine or Linux CI. |
+| `programs-e2e` (GitHub Actions) | **Passed** | Run [49413979383](https://github.com/ahmed-al-hatem/green-NGO/actions/runs/49413979383) on PR head: journey + empty/error/loading specs |
+| `npm run test:e2e:ci` (Windows) | **Not run** | Local Playwright browser install not completed on agent host |
 
 ## Browser smoke (QA reviewer)
 
@@ -40,9 +41,9 @@ Environment: production build via `npm run preview` on `http://127.0.0.1:4174`, 
 | Scenario | Result | Notes |
 | --- | --- | --- |
 | `ready` (default) | Passed | Covered by browser smoke |
-| `empty` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=empty` |
-| `error` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=error` |
-| `loading` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=loading` |
+| `empty` | **Verified (CI)** | `e2e/ci/programs-empty.spec.ts` on `programs-e2e` |
+| `error` | **Verified (CI)** | `e2e/ci/programs-error.spec.ts` on `programs-e2e` |
+| `loading` | **Verified (CI)** | `e2e/ci/programs-loading.spec.ts`; adapter `neverSettles()`, no test sleeps |
 | `slow` | **Not verified** | Manual delay only; not exercised |
 
 ## RTL / layout
