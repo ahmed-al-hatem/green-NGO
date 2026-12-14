@@ -11,12 +11,12 @@
   :root {
     --background: 0.963 0.007 106.8;
     --foreground: 0.082 0 0;
-    --card: 0.963 0.007 106.8;
+    --card: 1 0 0;
     --card-foreground: 0.082 0 0;
     --popover: 0.963 0.007 106.8;
     --popover-foreground: 0.082 0 0;
-    --primary: 0.583 0.116 160.01;
-    --primary-foreground: 0.985 0 0;
+    --primary: 0.48 0.11 160.01;
+    --primary-foreground: 0.98 0.008 150;
     --secondary: 0.404 0.122 272.2;
     --secondary-foreground: 0.985 0 0;
     --muted: 0.924 0.016 150.9;

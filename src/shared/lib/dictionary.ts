@@ -9,8 +9,13 @@ export const dictionaries = {
     skipToContent: "Skip to main content",
     orgName: "The organization",
     navHome: "Home",
+    navPrograms: "Programs",
+    homeTitle: "The organization",
+    homeLead:
+      "We work in relief and development. Choose a program to read where it runs and how long it lasts.",
+    homeProgramsCta: "Explore programs",
     mainNavLabel: "Main",
-    footerNote: "Public web interface.",
+    footerNote: "Public web interface. Demo content is labeled where it appears.",
   },
   ar: {
     appTitle: "Green NGO",
@@ -18,8 +23,14 @@ export const dictionaries = {
     skipToContent: "انتقل إلى المحتوى الرئيسي",
     orgName: "المنظمة",
     navHome: "الرئيسية",
+    navPrograms: "البرامج",
+    homeTitle: "المنظمة",
+    homeLead:
+      "نعمل في الإغاثة والتنمية. اختر برنامجاً لقراءة مكانه ومدته.",
+    homeProgramsCta: "تعرّف على البرامج",
     mainNavLabel: "التنقل الرئيسي",
-    footerNote: "واجهة ويب عامة.",
+    footerNote:
+      "واجهة ويب عامة. المحتوى التجريبي مُوسوم حيث يظهر.",
   },
 } as const
 

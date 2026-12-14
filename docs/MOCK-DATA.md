@@ -6,7 +6,7 @@ No real beneficiary names, stories, national ids, phone numbers, addresses of ho
 
 The UI does not import a fixture module. A feature's `api/` adapter returns the fixture. Tests and the local app use that adapter. A later HTTP adapter replaces it without edits to components. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
-This repo has no fixture files yet. The shapes below are examples in Markdown, not TypeScript to paste into `src/` during a docs task.
+P2 adds `src/features/programs/fixtures/programs.ts` (adapter-only). The shapes below match that implementation.
 
 ## Ownership
 
