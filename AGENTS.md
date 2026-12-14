@@ -30,7 +30,7 @@ Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3
 - `npm run test:e2e` — Playwright regression for the public programs journey. Requires a fresh `npm run build` before `npm run preview` (use `npm run test:e2e:ci` for a single local pass).
 - `node scripts/verify-primary-contrast.mjs` — sRGB check that the DESIGN.md primary button pair meets 4.5:1.
 
-GitHub Actions runs lint, build, and smoke on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). Playwright is a local check unless CI gains a browser job; see [docs/TESTING.md](docs/TESTING.md).
+GitHub Actions runs lint, build, smoke, and the Linux `programs-e2e` job on pull requests and on pushes to `main` (`.github/workflows/ci.yml`). See [docs/TESTING.md](docs/TESTING.md).
 
 ## Current code and proposed boundaries
 

@@ -90,5 +90,5 @@ There is no HTTP client yet. Switching to a service adapter means implementing t
 - Whether the fixture adapter gains MSW-style request interception.
 - API contract and authentication for role dashboards (out of P2).
 - Dark theme variables in `src/index.css` (DESIGN.md does not adopt them).
-- Adding Playwright to GitHub Actions (local `test:e2e:ci` is documented first).
+- Expanding Playwright in CI beyond `programs-journey` (capture screenshots job is local-only today).
 - Where `GREEN-NGO-REBUILD-PLAN-EN.md` lives.

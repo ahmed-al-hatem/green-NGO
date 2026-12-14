@@ -7,7 +7,7 @@ Reviewer: independent QA pass on the implementation candidate (not the PR).
 | Field | Value |
 | --- | --- |
 | Branch | `p2/programs-journey` (from `origin/main` @ `0666922`) |
-| SHA | `7f8b36c504e8b8f2e8f0e8e8e8e8e8e8e8e8e8e` — run `git rev-parse HEAD` on branch for full hash |
+| SHA | `7f8b36cec7ba90df94a18d6af526ed0dedb3f2b5` |
 
 ## Automated checks (implementation agent)
 
@@ -40,10 +40,10 @@ Environment: production build via `npm run preview` on `http://127.0.0.1:4174`, 
 | Scenario | Result | Notes |
 | --- | --- | --- |
 | `ready` (default) | Passed | Covered by browser smoke |
-| `empty` | Not run | Set env and rebuild per [TESTING.md](../../TESTING.md) |
-| `error` | Not run | Same |
-| `loading` | Not run | Same |
-| `slow` | Not run | Manual delay only |
+| `empty` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=empty` |
+| `error` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=error` |
+| `loading` | **Not verified** | UI implemented; no test run with `VITE_PROGRAMS_SCENARIO=loading` |
+| `slow` | **Not verified** | Manual delay only; not exercised |
 
 ## RTL / layout
 

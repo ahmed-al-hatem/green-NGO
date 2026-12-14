@@ -28,7 +28,7 @@ From `package.json`, lockfile `package-lock.json`:
 3. `npm run build`
 4. `npm run smoke`
 
-Playwright is **not** in CI yet. Run `npm run test:e2e:ci` locally (or in a P2 QA task) before opening a pull request that changes the programs journey.
+GitHub Actions job **`programs-e2e`** (Linux) installs Chromium once, runs `e2e/programs-journey.spec.ts` after `npm run build`, and uploads `playwright-report/` and `test-results/` as artifacts (15-minute job timeout). Locally, use `npm run test:e2e:ci` for the full `e2e/` folder.
 
 ## Fixture scenarios (local / QA only)
 
