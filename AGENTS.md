@@ -20,7 +20,7 @@ Do not deploy. Do not commit, push, open a pull request, merge, or change branch
 
 ## Commands
 
-Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3). Node **22.x** is pinned in `.nvmrc`. These scripts exist:
+Package manager is npm. The lockfile is `package-lock.json` (`lockfileVersion` 3). Node **22.24.0** is pinned in `.nvmrc` (verified for P1; meets `react-router` `>=22.22.0`). These scripts exist:
 
 - `npm run dev` — Vite dev server
 - `npm run build` — `tsc -b && vite build`

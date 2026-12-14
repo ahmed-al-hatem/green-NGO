@@ -30,7 +30,7 @@ vite.config.ts                   alias @ → src
 scripts/smoke-shell.mjs          production dist RTL + asset check
 ```
 
-Stack from `package.json`: React 19, TypeScript, Vite 7, Tailwind CSS 3, PostCSS, TanStack Query, React Router (data mode), Base UI button, Radix direction, shadcn CLI metadata in `components.json` (`style: base-nova`, `rtl: true`), Lucide, Fontsource variable fonts. npm lockfile version 3. Node 22 in `.nvmrc`. No Playwright. No `src/features/programs`.
+Stack from `package.json`: React 19, TypeScript, Vite 7, Tailwind CSS 3, PostCSS, TanStack Query, React Router (data mode), Base UI button, Radix direction, shadcn CLI metadata in `components.json` (`style: base-nova`, `rtl: true`), Lucide, Fontsource variable fonts. npm lockfile version 3. Node `22.24.0` in `.nvmrc`. No Playwright. No `src/features/programs`.
 
 Runtime RTL comes from `index.html` and `DirectionProvider`. `components.json` `rtl` affects future shadcn codegen, not the live `dir` attribute alone.
 

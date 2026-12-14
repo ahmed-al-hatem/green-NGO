@@ -22,7 +22,7 @@ Add `.github/workflows/ci.yml` on `pull_request` and `push` to `main`. The job r
 
 ## Trade-offs
 
-PRs get a Node 22 install, lint, production build, and a cheap RTL/asset smoke. A README badge is not added until a pull request has actually run the workflow. Playwright and a programs journey remain later work.
+PRs get Node `22.24.0` from `.nvmrc`, then lint, production build, and a cheap RTL/asset smoke. A README badge is not added until a pull request has actually run the workflow. Playwright and a programs journey remain later work.
 
 ## Verification
 

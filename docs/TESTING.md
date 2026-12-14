@@ -20,7 +20,7 @@ There is no `test` script, no Vitest, no Playwright, and no Prettier/format scri
 
 ## CI
 
-`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main`. It uses `actions/setup-node` with `node-version-file: .nvmrc` (Node 22) and npm cache, then:
+`.github/workflows/ci.yml` runs on `pull_request` and on `push` to `main`. It uses `actions/setup-node` with `node-version-file: .nvmrc` (Node `22.24.0`) and npm cache, then:
 
 1. `npm ci`
 2. `npm run lint`
@@ -97,4 +97,4 @@ A before/after note names the git revision, the command, the viewport, the throt
 
 ## P0 / P1 baseline
 
-After P0, `npm run lint` and `npm run build` are expected to pass on a clean `npm ci` tree (Node 22 per `.nvmrc`). After P1, `npm run smoke` is expected to pass on a fresh `dist/` from that build. Mark a check **passed** only when the claiming task ran it.
+After P0, `npm run lint` and `npm run build` are expected to pass on a clean `npm ci` tree (Node `22.24.0` per `.nvmrc`). After P1, `npm run smoke` is expected to pass on a fresh `dist/` from that build. Mark a check **passed** only when the claiming task ran it.

@@ -8,7 +8,7 @@ People the reference portal names, and this rebuild will need later, include pub
 
 ## Requirements
 
-- **Node.js** 22.x (see `.nvmrc`)
+- **Node.js** `22.24.0` (exact pin in `.nvmrc`; satisfies `react-router` `>=22.22.0`)
 - **npm** 10+
 
 ## Setup
