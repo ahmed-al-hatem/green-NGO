@@ -9,9 +9,8 @@ test.describe("programs fixture — loading (CI)", () => {
       page.getByRole("heading", { level: 1, name: "البرامج" }),
     ).toBeVisible()
 
-    const loading = page.getByRole("status", { name: /جارٍ التحميل/ })
-    await expect(loading).toBeVisible()
-    await expect(loading).toContainText("جارٍ التحميل")
+    const loading = page.getByRole("status")
+    await expect(loading).toHaveText("جارٍ التحميل")
     await expect(
       page.getByRole("link", { name: /التدريب الزراعي في حلب/ }),
     ).toHaveCount(0)

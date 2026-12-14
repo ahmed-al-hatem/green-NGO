@@ -51,22 +51,34 @@ jobs:
         run: npx playwright install chromium-headless-shell --with-deps
 
       - name: Build and run programs journey e2e
-        run: npm run build && npx playwright test e2e/programs-journey.spec.ts
+        run: |
+          npm run build
+          npx playwright test e2e/programs-journey.spec.ts
+          pkill -f "vite.*preview.*4173" || true
 
       - name: Fixture scenario — empty
         env:
           VITE_PROGRAMS_SCENARIO: empty
-        run: npm run build && npx playwright test e2e/ci/programs-empty.spec.ts
+        run: |
+          npm run build
+          npx playwright test e2e/ci/programs-empty.spec.ts
+          pkill -f "vite.*preview.*4173" || true
 
       - name: Fixture scenario — error
         env:
           VITE_PROGRAMS_SCENARIO: error
-        run: npm run build && npx playwright test e2e/ci/programs-error.spec.ts
+        run: |
+          npm run build
+          npx playwright test e2e/ci/programs-error.spec.ts
+          pkill -f "vite.*preview.*4173" || true
 
       - name: Fixture scenario — loading
         env:
           VITE_PROGRAMS_SCENARIO: loading
-        run: npm run build && npx playwright test e2e/ci/programs-loading.spec.ts
+        run: |
+          npm run build
+          npx playwright test e2e/ci/programs-loading.spec.ts
+          pkill -f "vite.*preview.*4173" || true
 
       - name: Upload Playwright HTML report
         if: ${{ !cancelled() }}
