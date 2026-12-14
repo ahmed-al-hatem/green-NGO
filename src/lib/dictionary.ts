@@ -10,10 +10,12 @@ export const dictionaries = {
   en: {
     hello: "Hello",
     welcome: "Welcome to Green NGO",
+    appTitle: "Green NGO",
   },
   ar: {
     hello: "مرحباً",
     welcome: "مرحباً بكم في منظمة البيئة الخضراء (Green NGO)",
+    appTitle: "Green NGO",
   },
 } as const;
 

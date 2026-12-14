@@ -1,7 +1,11 @@
+import { getDictionary } from "@/lib/dictionary"
+
 export default function App() {
+  const dict = getDictionary("ar")
+
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
-      <h1 className="text-3xl font-bold">Green NGO</h1>
-    </div>
+    <main className="flex min-h-screen items-center justify-center p-4">
+      <h1 className="text-3xl font-bold">{dict.appTitle}</h1>
+    </main>
   )
 }
