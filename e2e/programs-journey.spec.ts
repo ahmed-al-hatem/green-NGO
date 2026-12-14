@@ -13,7 +13,7 @@ test.describe("Arabic programs journey", () => {
     })
 
     await page.goto("/")
-    await expect(page).toHaveAttribute("html", "lang", "ar")
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar")
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
 
     await page.getByRole("link", { name: "تعرّف على البرامج" }).click()
