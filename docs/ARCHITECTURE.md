@@ -2,7 +2,7 @@
 
 This file separates what is in the repository today from work that is still proposed.
 
-`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is on `main`. **P3A** (public projects listing) is on `main`. **P3B** (public success stories listing) is implemented in this branch. Do not start P3C from this branch.
+`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is on `main`. **P3A** (public projects listing) is on `main`. **P3B** (public success stories listing) is on `main`. **P3C** (public transparency empty state) is implemented in this branch. Do not start P4 from this branch.
 
 ## Current structure
 
@@ -13,9 +13,9 @@ index.html                       lang="ar" dir="rtl", title from dictionary, scr
 src/main.tsx                     DirectionProvider dir="rtl" → QueryProvider → RouterProvider
 src/index.css                    Tailwind layers, OKLCH tokens (primary tuned for button contrast), reduced-motion
 src/app/
-  router.tsx                     spreads homeRoutes + programsRoutes + projectsRoutes + successStoriesRoutes
+  router.tsx                     spreads homeRoutes + programsRoutes + projectsRoutes + successStoriesRoutes + transparencyRoutes
   shell.tsx                      skip link, header, nav, main, footer
-  public-nav.ts                  الرئيسية + البرامج + المشاريع + قصص النجاح
+  public-nav.ts                  الرئيسية + البرامج + المشاريع + قصص النجاح + الشفافية
   query-provider.tsx             TanStack Query, 60s staleTime
 src/features/home/
   routes.tsx                     `/` (index under the shell)
@@ -41,6 +41,11 @@ src/features/success-stories/
   api/                           createSuccessStoriesApi, successStoriesApi singleton, list hook
   ui/                            listing, preview cards, empty / error / loading states
   routes.tsx                     /success-stories only (no detail route)
+  index.ts                       exports routes only
+src/features/transparency/
+  model/                         listing copy only
+  ui/                            static empty-state page
+  routes.tsx                     /transparency only
   index.ts                       exports routes only
 src/shared/
   ui/button.tsx                  Button only; variants in button-variants.ts
@@ -69,6 +74,7 @@ The reference portal opens program details in a modal on `/programs`. This repo 
 | Program types, fixtures, list/detail UI | `src/features/programs` |
 | Project types, fixtures, listing UI | `src/features/projects` |
 | Success story types, fixtures, listing UI | `src/features/success-stories` |
+| Transparency empty-state copy and page | `src/features/transparency` |
 | Buttons, focus ring, `cn()`, shell dictionary | `src/shared` |
 
 `shared` does not import `features`. A feature imports another feature only through that feature's `index.ts`. Fixture modules are not exported from `index.ts`. UI files do not import `fixtures/`.
@@ -99,6 +105,8 @@ success-stories UI  →  useSuccessStoriesList  →  successStoriesApi
                                                        └─ createSuccessStoriesApi (fixture adapter)
 ```
 
+Transparency has no adapter. The page renders a static empty notice. A later document source would add that seam then.
+
 There is no HTTP client yet. Switching any feature to a service adapter means implementing the same API signatures beside that feature's fixture adapter.
 
 ## Public routes
@@ -110,6 +118,7 @@ There is no HTTP client yet. Switching any feature to a service adapter means im
 | `/programs/:programId` | Program details or unknown-id state | Current (P2) |
 | `/projects` | Project listing (sample initiatives) | Current (P3A) |
 | `/success-stories` | Success stories listing (illustrative previews) | Current (P3B) |
+| `/transparency` | Transparency empty state (no published documents) | Current (P3C) |
 
 ## Migration
 
@@ -117,9 +126,10 @@ There is no HTTP client yet. Switching any feature to a service adapter means im
 2. **P1 app shell (done on `main`).**
 3. **P2 programs journey (on `main`).** Fixture adapter, deep-linkable details, Playwright regression, QA screenshots under `docs/qa/p2-programs/`.
 4. **P3A projects listing (on `main`).** `/projects` only. No detail route. QA screenshots under `docs/qa/p3a-projects/`. URL proposal: [adr/0004-projects-listing-url.md](adr/0004-projects-listing-url.md).
-5. **P3B success stories listing (this branch).** `/success-stories` only. No detail route. QA screenshots under `docs/qa/p3b-success-stories/`. URL proposal: [adr/0005-success-stories-listing-url.md](adr/0005-success-stories-listing-url.md).
-6. **Proposed: service adapter.** HTTP implementation when a contract exists.
-7. **Not started:** P3C (transparency) or later slices. Do not add detail routes, transparency pages, or auth from this branch.
+5. **P3B success stories listing (on `main`).** `/success-stories` only. No detail route. QA screenshots under `docs/qa/p3b-success-stories/`. URL proposal: [adr/0005-success-stories-listing-url.md](adr/0005-success-stories-listing-url.md).
+6. **P3C transparency page (this branch).** `/transparency` only. Static empty state. No adapter, sample reports, or placeholder controls. QA screenshots under `docs/qa/p3c-transparency/`. URL proposal: [adr/0006-transparency-url.md](adr/0006-transparency-url.md).
+7. **Proposed: service adapter.** HTTP implementation when a contract exists.
+8. **Not started:** P4 or later slices. Do not add document publishing, complaints, tenders, donations, or auth from this branch.
 
 ## Unresolved decisions
 

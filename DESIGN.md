@@ -161,6 +161,10 @@ A listing at `/success-stories`, separate from programs and projects. Title "ق�
 
 Each preview is an article, not a link, with no detail route and no disabled placeholder controls. It shows "مثال توضيحي", a synthetic title, a short summary, the field, the place, and a date (or an unset-date note). No photographs, no real people, no testimonials, and no impact figures. Empty and error states match the same Arabic voice: "لا توجد قصص نجاح للعرض." with a link to `/programs`, and "تعذّر تحميل قصص النجاح." with "إعادة المحاولة".
 
+### Transparency (P3C)
+
+A page at `/transparency`, separate from programs, projects, and success stories. Title "الشفافية". A short lead: the page shows approved public documents when they are published. Then the empty notice "لا توجد وثائق منشورة للعرض حاليًا." No sample reports, no published-document claims, no complaint or tender controls, and no invented contact destinations. Reuse this brief's type, color, spacing, and logical alignment. Do not add a fetching layer or a stat row.
+
 ## Component states
 
 Every list and detail view has these states. Words are Arabic, in the same voice as the rest of the page.
