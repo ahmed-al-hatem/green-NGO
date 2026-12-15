@@ -24,4 +24,8 @@ export const publicNavItems: PublicNavItem[] = [
     to: "/success-stories",
     labelKey: "navSuccessStories",
   },
+  {
+    to: "/transparency",
+    labelKey: "navTransparency",
+  },
 ]

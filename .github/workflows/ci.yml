@@ -66,6 +66,11 @@ jobs:
           npx playwright test e2e/success-stories-listing.spec.ts
           pkill -f "vite.*preview.*4173" || true
 
+      - name: Run transparency page e2e
+        run: |
+          npx playwright test e2e/transparency.spec.ts
+          pkill -f "vite.*preview.*4173" || true
+
       - name: Fixture scenario — empty
         env:
           VITE_PROGRAMS_SCENARIO: empty

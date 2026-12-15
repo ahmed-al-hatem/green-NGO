@@ -6,7 +6,7 @@ No real beneficiary names, stories, national ids, phone numbers, addresses of ho
 
 The UI does not import a fixture module. A feature's `api/` adapter returns the fixture. Tests and the local app use that adapter. A later HTTP adapter replaces it without edits to components. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
-P2 adds `src/features/programs/fixtures/programs.ts` (adapter-only). P3A adds `src/features/projects/fixtures/projects.ts` the same way. P3B adds `src/features/success-stories/fixtures/success-stories.ts` the same way. A project is a bounded initiative, and a success story preview is a clearly labeled illustrative sample with no real people, identifiable details, photos, testimonials, or unverified impact claims.
+P2 adds `src/features/programs/fixtures/programs.ts` (adapter-only). P3A adds `src/features/projects/fixtures/projects.ts` the same way. P3B adds `src/features/success-stories/fixtures/success-stories.ts` the same way. A project is a bounded initiative, and a success story preview is a clearly labeled illustrative sample with no real people, identifiable details, photos, testimonials, or unverified impact claims. P3C transparency has no fixture and no fetching layer: the public page is a static empty state until owner-approved documents exist. Do not add sample reports.
 
 ## Ownership
 
