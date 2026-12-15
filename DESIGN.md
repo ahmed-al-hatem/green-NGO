@@ -155,6 +155,12 @@ A listing at `/projects`, separate from the journey above. Title "المشاري
 
 Each record is an article, not a link. It shows the word "مثال", the initiative name, a short summary, the place, and the dates. There is no detail route and no placeholder control. Empty and error states use the same voice as the programs list: "لا توجد مشاريع للعرض." with a link to `/programs`, and "تعذّر تحميل المشاريع." with "إعادة المحاولة". Reuse this brief's type, color, spacing, and logical alignment. Do not add a stat row.
 
+### Success stories (P3B)
+
+A listing at `/success-stories`, separate from programs and projects. Title "قصص النجاح". Under it, a short lead stating that these are brief previews with no detail pages in this slice, then "القصص الظاهرة هنا أمثلة توضيحية فقط. لا تمثل أشخاصاً حقيقيين، ولا تتضمن صوراً أو شهادات أو ادعاءات أثر."
+
+Each preview is an article, not a link, with no detail route and no disabled placeholder controls. It shows "مثال توضيحي", a synthetic title, a short summary, the field, the place, and a date (or an unset-date note). No photographs, no real people, no testimonials, and no impact figures. Empty and error states match the same Arabic voice: "لا توجد قصص نجاح للعرض." with a link to `/programs`, and "تعذّر تحميل قصص النجاح." with "إعادة المحاولة".
+
 ## Component states
 
 Every list and detail view has these states. Words are Arabic, in the same voice as the rest of the page.
