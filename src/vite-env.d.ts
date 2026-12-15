@@ -13,6 +13,12 @@ interface ImportMetaEnv {
     | "empty"
     | "error"
     | "slow"
+  readonly VITE_SUCCESS_STORIES_SCENARIO?:
+    | "ready"
+    | "loading"
+    | "empty"
+    | "error"
+    | "slow"
 }
 
 interface ImportMeta {

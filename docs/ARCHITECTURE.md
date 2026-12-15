@@ -2,7 +2,7 @@
 
 This file separates what is in the repository today from work that is still proposed.
 
-`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is on `main`. **P3A** (public projects listing) is implemented in this branch. Do not start the next P3 slice from this file.
+`GREEN-NGO-REBUILD-PLAN-EN.md` was not in the workspace when this file was written. Phase names below are a migration sketch for this frontend, not a quotation of that plan. **P0 stabilization** is merged on `main`. **P1** (feature tree, RTL public shell, React Router, GitHub Actions) is on `main`. **P2** (programs list and details journey) is on `main`. **P3A** (public projects listing) is on `main`. **P3B** (public success stories listing) is implemented in this branch. Do not start P3C from this branch.
 
 ## Current structure
 
@@ -13,9 +13,9 @@ index.html                       lang="ar" dir="rtl", title from dictionary, scr
 src/main.tsx                     DirectionProvider dir="rtl" → QueryProvider → RouterProvider
 src/index.css                    Tailwind layers, OKLCH tokens (primary tuned for button contrast), reduced-motion
 src/app/
-  router.tsx                     spreads homeRoutes + programsRoutes + projectsRoutes
+  router.tsx                     spreads homeRoutes + programsRoutes + projectsRoutes + successStoriesRoutes
   shell.tsx                      skip link, header, nav, main, footer
-  public-nav.ts                  الرئيسية + البرامج + المشاريع
+  public-nav.ts                  الرئيسية + البرامج + المشاريع + قصص النجاح
   query-provider.tsx             TanStack Query, 60s staleTime
 src/features/home/
   routes.tsx                     `/` (index under the shell)
@@ -34,6 +34,13 @@ src/features/projects/
   api/                           createProjectsApi, projectsApi singleton, list hook
   ui/                            listing, cards, empty / error / loading states
   routes.tsx                     /projects only (no detail route)
+  index.ts                       exports routes only
+src/features/success-stories/
+  model/                         SuccessStory type, load error, listing copy
+  fixtures/                      illustrative sample stories (adapter-only import)
+  api/                           createSuccessStoriesApi, successStoriesApi singleton, list hook
+  ui/                            listing, preview cards, empty / error / loading states
+  routes.tsx                     /success-stories only (no detail route)
   index.ts                       exports routes only
 src/shared/
   ui/button.tsx                  Button only; variants in button-variants.ts
@@ -61,6 +68,7 @@ The reference portal opens program details in a modal on `/programs`. This repo 
 | Home intro + CTA | `src/features/home` |
 | Program types, fixtures, list/detail UI | `src/features/programs` |
 | Project types, fixtures, listing UI | `src/features/projects` |
+| Success story types, fixtures, listing UI | `src/features/success-stories` |
 | Buttons, focus ring, `cn()`, shell dictionary | `src/shared` |
 
 `shared` does not import `features`. A feature imports another feature only through that feature's `index.ts`. Fixture modules are not exported from `index.ts`. UI files do not import `fixtures/`.
@@ -83,7 +91,15 @@ projects UI  →  useProjectsList  →  projectsApi
                                         └─ createProjectsApi (fixture adapter)
 ```
 
-There is no HTTP client yet. Switching either feature to a service adapter means implementing the same API signatures beside that feature's fixture adapter.
+Success stories use the same adapter shape, with their own illustrative fixture and `VITE_SUCCESS_STORIES_SCENARIO`. The UI calls `useSuccessStoriesList` only. There is no detail method.
+
+```
+success-stories UI  →  useSuccessStoriesList  →  successStoriesApi
+                                                       │
+                                                       └─ createSuccessStoriesApi (fixture adapter)
+```
+
+There is no HTTP client yet. Switching any feature to a service adapter means implementing the same API signatures beside that feature's fixture adapter.
 
 ## Public routes
 
@@ -93,15 +109,17 @@ There is no HTTP client yet. Switching either feature to a service adapter means
 | `/programs` | Program list + filter | Current (P2) |
 | `/programs/:programId` | Program details or unknown-id state | Current (P2) |
 | `/projects` | Project listing (sample initiatives) | Current (P3A) |
+| `/success-stories` | Success stories listing (illustrative previews) | Current (P3B) |
 
 ## Migration
 
 1. **P0 stabilization (done on `main`).**
 2. **P1 app shell (done on `main`).**
 3. **P2 programs journey (on `main`).** Fixture adapter, deep-linkable details, Playwright regression, QA screenshots under `docs/qa/p2-programs/`.
-4. **P3A projects listing (this branch).** `/projects` only. No detail route. QA screenshots under `docs/qa/p3a-projects/`. URL proposal: [adr/0004-projects-listing-url.md](adr/0004-projects-listing-url.md).
-5. **Proposed: service adapter.** HTTP implementation when a contract exists.
-6. **Not started:** the next P3 slice. Do not add project details, success stories, or transparency pages from this branch.
+4. **P3A projects listing (on `main`).** `/projects` only. No detail route. QA screenshots under `docs/qa/p3a-projects/`. URL proposal: [adr/0004-projects-listing-url.md](adr/0004-projects-listing-url.md).
+5. **P3B success stories listing (this branch).** `/success-stories` only. No detail route. QA screenshots under `docs/qa/p3b-success-stories/`. URL proposal: [adr/0005-success-stories-listing-url.md](adr/0005-success-stories-listing-url.md).
+6. **Proposed: service adapter.** HTTP implementation when a contract exists.
+7. **Not started:** P3C (transparency) or later slices. Do not add detail routes, transparency pages, or auth from this branch.
 
 ## Unresolved decisions
 

@@ -11,6 +11,7 @@ export const dictionaries = {
     navHome: "Home",
     navPrograms: "Programs",
     navProjects: "Projects",
+    navSuccessStories: "Success stories",
     homeTitle: "The organization",
     homeLead:
       "We work in relief and development. Choose a program to read where it runs and how long it lasts.",
@@ -26,6 +27,7 @@ export const dictionaries = {
     navHome: "الرئيسية",
     navPrograms: "البرامج",
     navProjects: "المشاريع",
+    navSuccessStories: "قصص النجاح",
     homeTitle: "المنظمة",
     homeLead:
       "نعمل في الإغاثة والتنمية. اختر برنامجاً لقراءة مكانه ومدته.",

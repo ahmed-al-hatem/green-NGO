@@ -1,0 +1,1 @@
+export { successStoriesRoutes } from "./routes"
